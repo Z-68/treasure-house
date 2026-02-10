@@ -1,0 +1,19 @@
+name: Trigger Dify Workflow
+on:
+  schedule:
+    # 每天北京时间 09:00 (UTC 01:00) 运行
+    - cron: '0 1 * * *'
+  workflow_dispatch: # 允许手动点击按钮触发测试
+
+jobs:
+  run_dify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Dify API
+        run: |
+          curl -X POST 'https://dify-api.travel.17usoft.com/v1/workflows/c66cde98-d486-44a0-8a1a-c81d7c2048d5/run' \
+          --header 'Authorization: Bearer ${{ secrets.DIFY_API_KEY }}' \
+          --header 'Content-Type: application/json' \
+          --data-raw '{"inputs": {}, "response_mode": "blocking", "user": "bot-trigger"}'
+
+          
